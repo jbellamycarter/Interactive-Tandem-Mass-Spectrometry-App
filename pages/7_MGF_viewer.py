@@ -222,7 +222,7 @@ with spectrum_tab:
                 labels = LabelSet(x='x', 
                                     y='y',  
                                     source=peaks_source, 
-                                    text='x',
+                                    text="@x{0.00}",
                                     text_font_size='8pt', 
                                     text_color='black')
                 _spectrum_plot.add_layout(labels)
