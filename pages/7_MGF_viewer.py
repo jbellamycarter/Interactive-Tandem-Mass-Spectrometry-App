@@ -186,7 +186,7 @@ with spectrum_tab:
         def plot_spectrum(selected_scan, labels_on):
             # Create a Bokeh figure for the plot 
             _spectrum_plot = figure(
-                title="PEPMASS={}, CHARGE={}".format(selected_scan["params"].get("pepmass"), selected_scan["params"].get("charge")),
+                title="PEPMASS={:.3f}, CHARGE={}".format(selected_scan["params"].get("pepmass")[0], selected_scan["params"].get("charge")),
                 y_axis_label='intensity',
                 x_axis_label='m/z',
                 tools='pan,box_zoom,xbox_zoom,wheel_zoom,reset,save',
@@ -229,32 +229,6 @@ with spectrum_tab:
                                     text_color='black')
                 _spectrum_plot.add_layout(labels)
             
-            """
-            # Conditionally annotate spectrum with theoretical fragments if label_ions is True
-            if label_ions:
-                    charge_state_cleaned = int(selected_charge_state.rstrip('+'))  # Remove '+' and convert charge state to integer
-
-                    fragments = get_fragments(peptide_options[selected_peptide]['sequence'], charge_state_cleaned, _peak_centroids)
-                    print(fragments)
-                        
-                    # Annotate the spectrum with theoretical fragments
-                    ions_data = {
-                        'x': [frag['m/z'] for frag in fragments],
-                        'y': [selected_scan['intensity array'][np.argmin(np.abs(selected_scan['m/z array'] - frag['peak_mass']))] for frag in fragments],
-                        'ion_type': [frag['ion'] for frag in fragments]
-                    }
-                    ions_source = ColumnDataSource(data=ions_data)
-
-                    ion_labels = LabelSet(x='x', 
-                                            y='y', 
-                                            source=ions_source, 
-                                            text='ion_type', 
-                                            text_font_size='8pt', 
-                                            text_color='blue', 
-                                            y_offset=10,
-                                            x_offset=1.5)
-                    _spectrum_plot.add_layout(ion_labels)   
-            """
             return _spectrum_plot
 
         _spectrum_plot = plot_spectrum(selected_scan, labels_on)
