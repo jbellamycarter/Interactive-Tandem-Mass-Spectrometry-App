@@ -162,13 +162,14 @@ st.sidebar.markdown("This is an interactive parameter explorer for tandem mass s
 # Creates tabs in the Streamlit app for displaying the spectrum and instructions 
 spectrum_tab = st.tabs(["Spectrum", "Instructions"])[0]
 
-mgf_file = st.sidebar.file_uploader("Select a file", type = ['mgf'], key="rawfile", help="Select an mgf file to explore.")
-
-if mgf_file is not None:
-    reader, scan_titles = load_data(mgf_file)
-
 # Streamlit layout for displaying the spectrum tab 
 with spectrum_tab: 
+
+    mgf_file = st.file_uploader("Select a file", type = ['mgf'], key="rawfile", help="Select an mgf file to explore.")
+
+    if mgf_file is not None:
+        reader, scan_titles = load_mgf(mgf_file)
+
     if mgf_file is not None:
 
         st.markdown("### Choose a peptide analyte")
