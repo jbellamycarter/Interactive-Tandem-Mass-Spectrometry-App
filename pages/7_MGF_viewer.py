@@ -183,7 +183,7 @@ with spectrum_tab:
 
          
         # Plot spectrum function
-        def plot_spectrum(selected_scan, labels_on, label_ions):
+        def plot_spectrum(selected_scan, labels_on):
             # Create a Bokeh figure for the plot 
             _spectrum_plot = figure(
                 title="PEPMASS={}, CHARGE={}".format(selected_scan["params"].get("pepmass"), selected_scan["params"].get("charge")),
@@ -257,5 +257,5 @@ with spectrum_tab:
             """
             return _spectrum_plot
 
-        _spectrum_plot = plot_spectrum(selected_scan, labels_on, label_ions)
+        _spectrum_plot = plot_spectrum(selected_scan, labels_on)
         streamlit_bokeh(_spectrum_plot, use_container_width=True)
