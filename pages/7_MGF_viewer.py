@@ -179,13 +179,14 @@ with spectrum_tab:
         selected_scan = reader[scan_filter]
 
         # Initialise the plot labels variables to True
-        labels_on = True 
-        label_ions = True
+        labels_on = st.checkbox("Show m/z labels", help="Display all peak labels above threshold.", value=True)
+
          
         # Plot spectrum function
         def plot_spectrum(selected_scan, labels_on, label_ions):
             # Create a Bokeh figure for the plot 
             _spectrum_plot = figure(
+                title="PEPMASS={}, CHARGE={}".format(selected_scan["params"].get("pepmass"), selected_scan["params"].get("charge")),
                 y_axis_label='intensity',
                 x_axis_label='m/z',
                 tools='pan,box_zoom,xbox_zoom,wheel_zoom,reset,save',
