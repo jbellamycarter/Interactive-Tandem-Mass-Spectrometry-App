@@ -201,7 +201,7 @@ with spectrum_tab:
             #_spectrum_plot.line(selected_scan['m/z array'], selected_scan['intensity array'], line_width=1.5, color='black')
             _spectrum_plot.segment(x0=selected_scan['m/z array'], y0=[0] * len(selected_scan['m/z array']), x1=selected_scan['m/z array'], y1=selected_scan['intensity array'])
 
-"""
+            """
             # Peak detection and centroid calculation
             _peaks, _properties = peak_detection(selected_scan, threshold=label_threshold, centroid=False)
             _peak_centroids = get_centroid(selected_scan, _peaks, _properties)
@@ -211,7 +211,7 @@ with spectrum_tab:
                 'x': selected_scan['m/z array'][_peaks],
                 'y': selected_scan['intensity array'][_peaks],
                 'cent': ["%.2f" % x for x in _peak_centroids]
-}
+            }
             peaks_source = ColumnDataSource(data=peaks_data if _peaks.size > 0 else {'x': [], 'y': [], 'cent': []})
             r = _spectrum_plot.circle('x', 'y', size=6, source=peaks_source, color='skyblue', alpha=0.6)
 
@@ -257,8 +257,8 @@ with spectrum_tab:
                                             y_offset=10,
                                             x_offset=1.5)
                     _spectrum_plot.add_layout(ion_labels)   
-    """
+            """
             return _spectrum_plot
 
-        _spectrum_plot = plot_spectrum(selected_scan, labels_on, label_ions, selected_peptide)
+        _spectrum_plot = plot_spectrum(selected_scan, labels_on, label_ions)
         streamlit_bokeh(_spectrum_plot, use_container_width=True)
