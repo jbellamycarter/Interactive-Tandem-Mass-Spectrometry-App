@@ -160,7 +160,7 @@ st.sidebar.markdown("This is an interactive parameter explorer for tandem mass s
 ## TAB LAYOUT ##
 
 # Creates tabs in the Streamlit app for displaying the spectrum and instructions 
-spectrum_tab = st.tabs(["Spectrum"])
+spectrum_tab = st.tabs(["Spectrum", "Instructions"])
 
 mgf_file = st.sidebar.file_uploader("Select a file", type = ['mgf'], key="rawfile", help="Select an mgf file to explore.")
 
