@@ -204,7 +204,7 @@ with spectrum_tab:
 
             # Create ColumnDataSource for peaks
             peaks_data = {
-                'x': [f"{n:.2f}" for n in selected_scan['m/z array']],
+                'x': selected_scan['m/z array'],
                 'y': selected_scan['intensity array']
             }
             peaks_source = ColumnDataSource(data=peaks_data)
