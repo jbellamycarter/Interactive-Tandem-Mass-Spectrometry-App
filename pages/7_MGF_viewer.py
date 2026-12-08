@@ -205,7 +205,8 @@ with spectrum_tab:
             # Create ColumnDataSource for peaks
             peaks_data = {
                 'x': selected_scan['m/z array'],
-                'y': selected_scan['intensity array']
+                'y': selected_scan['intensity array'],
+                'cent': [f"{n:.2f}" for n in selected_scan['m/z array']]
             }
             peaks_source = ColumnDataSource(data=peaks_data)
             r = _spectrum_plot.circle('x', 'y', size=6, source=peaks_source, color='skyblue', alpha=0.6)
@@ -222,7 +223,7 @@ with spectrum_tab:
                 labels = LabelSet(x='x', 
                                     y='y',  
                                     source=peaks_source, 
-                                    text="@x{0.00}",
+                                    text='cent',
                                     text_font_size='8pt', 
                                     text_color='black')
                 _spectrum_plot.add_layout(labels)
