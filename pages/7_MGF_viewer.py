@@ -202,25 +202,18 @@ with spectrum_tab:
             #_spectrum_plot.line(selected_scan['m/z array'], selected_scan['intensity array'], line_width=1.5, color='black')
             _spectrum_plot.segment(x0=selected_scan['m/z array'], y0=[0] * len(selected_scan['m/z array']), x1=selected_scan['m/z array'], y1=selected_scan['intensity array'])
 
-            """
-            # Peak detection and centroid calculation
-            _peaks, _properties = peak_detection(selected_scan, threshold=label_threshold, centroid=False)
-            _peak_centroids = get_centroid(selected_scan, _peaks, _properties)
-
             # Create ColumnDataSource for peaks
             peaks_data = {
-                'x': selected_scan['m/z array'][_peaks],
-                'y': selected_scan['intensity array'][_peaks],
-                'cent': ["%.2f" % x for x in _peak_centroids]
+                'x': selected_scan['m/z array'],
+                'y': selected_scan['intensity array']
             }
-            peaks_source = ColumnDataSource(data=peaks_data if _peaks.size > 0 else {'x': [], 'y': [], 'cent': []})
+            peaks_source = ColumnDataSource(data=peaks_data if _peaks.size > 0 else {'x': [], 'y': []})
             r = _spectrum_plot.circle('x', 'y', size=6, source=peaks_source, color='skyblue', alpha=0.6)
 
             # Configures hover tool 
             hover_tool = HoverTool(tooltips=[
                 ("m/z", "@x{0.00}"),
                 ("intensity", "@y{0.00}"),
-                ("centroid", "@cent{0.00}")
             ], renderers=[r])
             _spectrum_plot.add_tools(hover_tool)
 
@@ -229,11 +222,12 @@ with spectrum_tab:
                 labels = LabelSet(x='x', 
                                     y='y',  
                                     source=peaks_source, 
-                                    text='cent',
+                                    text='x',
                                     text_font_size='8pt', 
                                     text_color='black')
                 _spectrum_plot.add_layout(labels)
             
+            """
             # Conditionally annotate spectrum with theoretical fragments if label_ions is True
             if label_ions:
                     charge_state_cleaned = int(selected_charge_state.rstrip('+'))  # Remove '+' and convert charge state to integer
