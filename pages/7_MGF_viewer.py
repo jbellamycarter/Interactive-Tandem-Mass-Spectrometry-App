@@ -207,7 +207,7 @@ with spectrum_tab:
                 'x': selected_scan['m/z array'],
                 'y': selected_scan['intensity array']
             }
-            peaks_source = ColumnDataSource(data=peaks_data if _peaks.size > 0 else {'x': [], 'y': []})
+            peaks_source = ColumnDataSource(data=peaks_data)
             r = _spectrum_plot.circle('x', 'y', size=6, source=peaks_source, color='skyblue', alpha=0.6)
 
             # Configures hover tool 
